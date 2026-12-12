@@ -29,9 +29,18 @@ bank2 = Bank("Axis","SUMIT")
 bank.deposit(1000)
 bank2.deposit(2000)
 
-print(bank.amount)
-print(bank.__my_private_data)
+# print(bank.amount)
+# print(bank.__my_private_data)
 
+
+class Centerer:
+    def fit(self, xs):
+        self.mean_ = sum(xs) / len(xs)
+    def transform(self, xs):
+        return [x - self.mean_ for x in xs]
+
+c = Centerer()
+print(c.fit([2, 4]).transform([5]))
 
 
 
